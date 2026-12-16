@@ -1,0 +1,19 @@
+# Copy this file to config.yaml and set your own local stream credentials
+rtsp:
+  port: 8554
+  path: "onvif/device_service"
+  username: "admin"
+  password: "CHANGE_ME_STRONG_PASSWORD"
+
+video:
+  fps: 15
+  resolution: "1920x1080"
+  bitrate: "2500k"
+  encoders:
+    - "h264_nvenc"
+    - "h264_qsv"
+    - "libx264"
+
+dashboard:
+  host: "0.0.0.0"
+  port: 8080

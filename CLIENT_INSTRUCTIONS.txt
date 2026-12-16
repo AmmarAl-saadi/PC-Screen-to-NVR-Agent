@@ -1,0 +1,76 @@
+================================================================================
+          MASTER CLIENT SETUP GUIDE: PC SCREEN-TO-NVR AGENT (A to Z)
+================================================================================
+
+--------------------------------------------------------------------------------
+PART 1: MAKE CLIENT PC IP ADDRESS STATIC (Prevents disconnects forever)
+--------------------------------------------------------------------------------
+1. Press [Windows Key + R] on keyboard, type: cmd  (Press Enter).
+2. Type: ipconfig  and press Enter. Note down:
+   - Your IPv4 Address (e.g., 192.168.x.x)
+   - Subnet Mask (e.g., 255.255.255.0)
+   - Default Gateway (e.g., 192.168.x.1)
+3. Press [Windows Key + R] again, type: ncpa.cpl  (Press Enter).
+4. Right-click your active connection (Wi-Fi or Ethernet) -> select Properties.
+5. Select "Internet Protocol Version 4 (TCP/IPv4)" -> click Properties.
+6. Select "Use the following IP address" and fill in:
+   - IP address: [Your IPv4 address from step 2]
+   - Subnet mask: [Your Subnet Mask from step 2, usually 255.255.255.0]
+   - Default gateway: [Your Default Gateway from step 2]
+   - Preferred DNS server: [Same as Default Gateway, e.g., 192.168.x.1]
+7. Click OK -> Click Close.
+
+--------------------------------------------------------------------------------
+PART 2: INSTALL & CONFIGURE THE AGENT FOR 24/7 BACKGROUND OPERATION
+--------------------------------------------------------------------------------
+1. Extract "PC_Screen_to_NVR_Agent_Package.zip" to any folder (e.g., C:\Agent).
+2. Double-click "install.bat" and follow the on-screen prompts. It will:
+   - Install Python dependencies automatically.
+   - Ask you to create a Username and Password.
+   - Ask you to enter an RTSP Port (Default: 8554) and HTTP Port (Default: 8080).
+   - Download the video engines (MediaMTX and FFmpeg).
+   - Set up the Windows Firewall automatically using your chosen ports.
+   - Configure the agent for 24/7 background mode (startup).
+   - Start the agent immediately.
+
+--------------------------------------------------------------------------------
+PART 3(A): ADD THE PC SCREEN AS A NEW CAMERA IN DAHUA DVR / NVR
+--------------------------------------------------------------------------------
+1. Open your Dahua DVR/NVR Web Interface (e.g., http://[YOUR_DVR_IP]) or TV menu.
+2. Go to SETTING -> CAMERA -> Camera List (or Registration).
+3. Click "Manual Add" or "Add Custom Camera":
+   - Manufacturer/Protocol: ONVIF
+   - IP Address: [The PC's Local IP Address, e.g., 192.168.1.100]
+   - Port: [The HTTP/ONVIF Port you chose, default is 8080]
+   - Username: [The username you just created]
+   - Password: [The password you just created]
+4. Click Save / OK.
+5. Click "Refresh". The status dot will turn GREEN!
+
+--------------------------------------------------------------------------------
+PART 3(B): ADD THE PC SCREEN AS A NEW CAMERA IN HIKVISION NVR
+--------------------------------------------------------------------------------
+1. Open your Hikvision DVR/NVR Web Interface (e.g., http://[YOUR_DVR_IP]) or TV menu.
+2. Go to Configuration -> Camera Management -> IP Camera.
+3. Click "Add" (or Custom Add):
+   - IP Address: [CLIENT_PC_STATIC_IP]
+   - Protocol: ONVIF
+   - Management Port: [The HTTP/ONVIF Port you chose, default is 8080]
+   - Transfer Protocol: Auto (or TCP)
+   - User Name: [The Username you created]
+   - Admin Password: [The Password you created]
+4. Click OK / Save.
+5. The camera Status should eventually say "Online".
+
+--------------------------------------------------------------------------------
+PART 4: CONFIGURE MICROSOFT EDGE FOR LIVE BROWSER VIEWING (IE Mode)
+--------------------------------------------------------------------------------
+1. Open Microsoft Edge on PC.
+2. Go to URL: edge://settings/defaultBrowser
+3. Find "Allow sites to be reloaded in Internet Explorer mode (IE mode)".
+4. Set it to "Allow". (You may need to click Restart Edge).
+5. Type your Web Status Dashboard URL: http://127.0.0.1:[HTTP_PORT] (e.g. http://127.0.0.1:8080)
+6. Login using your Username and Password.
+7. Re-open Edge to your DVR IP, log in, click LIVE tab -> Select your channel.
+8. Your PC screen will now stream live in full HD!
+================================================================================
